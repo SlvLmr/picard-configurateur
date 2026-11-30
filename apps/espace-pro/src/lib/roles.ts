@@ -25,6 +25,7 @@ export type ModuleId =
   | "animations"
   | "boutique"
   | "sav"
+  | "depannage"
   | "campagnes"
   | "administration";
 
@@ -66,27 +67,28 @@ export const MODULES: Record<ModuleId, { label: string; href: string; phase: num
   animations: { label: "Opérations nationales", href: "/animations", phase: 3 },
   boutique: { label: "Boutique", href: "/boutique", phase: 3 },
   sav: { label: "SAV", href: "/sav", phase: 2 },
+  depannage: { label: "Dépannage", href: "/depannage", phase: 2 },
   administration: { label: "Administration", href: "/administration", phase: 1 },
 };
 
 export const ROLE_MODULES: Record<RoleId, ModuleId[]> = {
-  admin: ["accueil", "sav_management", "gestion_operations", "picard_2030", "leads", "crm", "tournees", "lead_management", "newsletters", "digital", "pilotage", "configurateur", "sav", "mediatheque", "questionnaires", "marketing", "animations", "boutique", "administration", "campagnes", "commande_serrures", "reproduction_cles"],
-  codir: ["accueil", "sav_management", "gestion_operations", "picard_2030", "pilotage", "leads", "crm", "tournees", "lead_management", "newsletters", "digital", "sav", "mediatheque", "questionnaires", "animations", "boutique", "campagnes", "commande_serrures", "reproduction_cles"],
-  chef_service: ["accueil", "sav_management", "gestion_operations", "picard_2030", "pilotage", "crm", "tournees", "lead_management", "leads", "sav", "mediatheque", "questionnaires", "animations", "boutique", "campagnes", "commande_serrures", "reproduction_cles"],
-  chef_marche: ["accueil", "sav_management", "gestion_operations", "picard_2030", "pilotage", "crm", "tournees", "lead_management", "newsletters", "digital", "leads", "sav", "mediatheque", "questionnaires", "marketing", "animations", "boutique", "campagnes", "commande_serrures", "reproduction_cles"],
-  atc: ["accueil", "gestion_operations", "crm", "tournees", "leads", "configurateur", "sav", "mediatheque", "questionnaires", "marketing", "animations", "boutique", "campagnes", "commande_serrures", "reproduction_cles"],
+  admin: ["accueil", "depannage", "sav_management", "gestion_operations", "picard_2030", "leads", "crm", "tournees", "lead_management", "newsletters", "digital", "pilotage", "configurateur", "sav", "mediatheque", "questionnaires", "marketing", "animations", "boutique", "administration", "campagnes", "commande_serrures", "reproduction_cles"],
+  codir: ["accueil", "depannage", "sav_management", "gestion_operations", "picard_2030", "pilotage", "leads", "crm", "tournees", "lead_management", "newsletters", "digital", "sav", "mediatheque", "questionnaires", "animations", "boutique", "campagnes", "commande_serrures", "reproduction_cles"],
+  chef_service: ["accueil", "depannage", "sav_management", "gestion_operations", "picard_2030", "pilotage", "crm", "tournees", "lead_management", "leads", "sav", "mediatheque", "questionnaires", "animations", "boutique", "campagnes", "commande_serrures", "reproduction_cles"],
+  chef_marche: ["accueil", "depannage", "sav_management", "gestion_operations", "picard_2030", "pilotage", "crm", "tournees", "lead_management", "newsletters", "digital", "leads", "sav", "mediatheque", "questionnaires", "marketing", "animations", "boutique", "campagnes", "commande_serrures", "reproduction_cles"],
+  atc: ["accueil", "depannage", "gestion_operations", "crm", "tournees", "leads", "configurateur", "sav", "mediatheque", "questionnaires", "marketing", "animations", "boutique", "campagnes", "commande_serrures", "reproduction_cles"],
   repartiteur: ["accueil", "lead_management", "mediatheque", "questionnaires"],
-  client_gerant: ["accueil", "leads", "configurateur", "sav", "mediatheque", "questionnaires", "marketing", "animations", "boutique", "commande_serrures", "reproduction_cles"],
-  client_equipe: ["accueil", "leads", "configurateur", "sav", "mediatheque", "questionnaires", "animations", "commande_serrures", "reproduction_cles"],
-  sav: ["accueil", "sav_management", "sav", "crm", "tournees", "mediatheque", "questionnaires", "commande_serrures", "reproduction_cles"],
-  bureau_etudes: ["accueil", "sav", "configurateur", "mediatheque", "questionnaires"],
-  qualite: ["accueil", "sav_management", "sav", "pilotage", "mediatheque", "questionnaires"],
+  client_gerant: ["accueil", "depannage", "leads", "configurateur", "sav", "mediatheque", "questionnaires", "marketing", "animations", "boutique", "commande_serrures", "reproduction_cles"],
+  client_equipe: ["accueil", "depannage", "leads", "configurateur", "sav", "mediatheque", "questionnaires", "animations", "commande_serrures", "reproduction_cles"],
+  sav: ["accueil", "depannage", "sav_management", "sav", "crm", "tournees", "mediatheque", "questionnaires", "commande_serrures", "reproduction_cles"],
+  bureau_etudes: ["accueil", "depannage", "sav", "configurateur", "mediatheque", "questionnaires"],
+  qualite: ["accueil", "depannage", "sav_management", "sav", "pilotage", "mediatheque", "questionnaires"],
 };
 
 /** Organisation du menu : l'accueil, puis quatre parties. Seuls les modules du rôle s'affichent. */
 export const SECTIONS_MENU: { titre: string; modules: ModuleId[] }[] = [
   { titre: "Communication et marketing", modules: ["mediatheque", "leads", "marketing", "animations", "boutique"] },
-  { titre: "Technique et commandes", modules: ["sav", "configurateur", "commande_serrures", "reproduction_cles"] },
+  { titre: "Technique et commandes", modules: ["depannage", "sav", "configurateur", "commande_serrures", "reproduction_cles"] },
   { titre: "Outils commerciaux", modules: ["crm", "tournees", "gestion_operations"] },
   { titre: "Outils direction", modules: ["picard_2030", "pilotage", "campagnes", "sav_management"] },
   { titre: "Outils marketing", modules: ["lead_management", "digital", "newsletters", "questionnaires"] },
