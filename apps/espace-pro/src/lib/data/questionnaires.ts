@@ -1,5 +1,6 @@
 import "server-only";
 import type { Question, Reponses } from "@/lib/questionnaires";
+import { avecReponsesDemo } from "@/lib/demo/questionnaires";
 import { supabaseServeur } from "@/lib/supabase/server";
 
 export type Questionnaire = {
@@ -19,6 +20,7 @@ export async function donneesQuestionnaires(): Promise<{ questionnaires: Questio
   type LR = { questionnaire_id: string; profil_id: string; reponses: Reponses; cree_le: string };
   return {
     questionnaires: ((q ?? []) as LQ[]).map((x) => ({ id: x.id, titre: x.titre, description: x.description, questions: x.questions ?? [], cible: x.cible, statut: x.statut, ouvertLe: x.ouvert_le, closLe: x.clos_le, majLe: x.maj_le })),
-    reponses: ((r ?? []) as LR[]).map((x) => ({ questionnaireId: x.questionnaire_id, profilId: x.profil_id, reponses: x.reponses ?? {}, creeLe: x.cree_le })),
+    // Enquêtes d’exemple : réponses fictives ajoutées pour l’affichage des résultats (voir src/lib/demo/questionnaires.ts)
+    reponses: avecReponsesDemo(((r ?? []) as LR[]).map((x) => ({ questionnaireId: x.questionnaire_id, profilId: x.profil_id, reponses: x.reponses ?? {}, creeLe: x.cree_le }))),
   };
 }
