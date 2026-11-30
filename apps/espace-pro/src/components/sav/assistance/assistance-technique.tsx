@@ -29,12 +29,12 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { KpiBand } from "@/components/ui/kpi";
-import { PageHeader } from "@/components/ui/page-header";
 import { Panel, PanelHeader } from "@/components/ui/panel";
 import { Picto } from "@/components/ui/picto";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/cn";
-import { FREQUENTES, PRODUITS, SOLUTIONS, STATS_DEPANNAGE, type Difficulte, type IconeProduit, type Produit, type Solution, type Symptome } from "@/lib/demo/depannage";
+import { FREQUENTES, PRODUITS, SOLUTIONS, STATS_DEPANNAGE, type Difficulte, type IconeProduit, type Produit, type Solution, type Symptome } from "@/lib/demo/assistance-technique";
+import { ContactTechnique } from "./contact-technique";
 import { DemandeSav, type Reponse } from "./demande-sav";
 
 const ICONES: Record<IconeProduit, LucideIcon> = {
@@ -52,11 +52,12 @@ const ETAPES = ["Produit", "Symptôme", "Diagnostic", "Solution"] as const;
 type Etat = { produit: Produit | null; symptome: Symptome | null; reponses: Reponse[]; solution: Solution | null };
 const VIDE: Etat = { produit: null, symptome: null, reponses: [], solution: null };
 
-/** Diagnostic guidé : produit, symptôme, questions, puis solution pas à pas, avant de déclarer un SAV. */
-export function Depannage() {
+/** Assistance technique : produit, symptôme, questions, puis solution pas à pas, avant de déclarer un SAV. */
+export function AssistanceTechnique() {
   const toast = useToast();
   const [etat, setEtat] = useState<Etat>(VIDE);
   const [sav, setSav] = useState(false);
+  const [contact, setContact] = useState(false);
 
   const etape = etat.solution ? 3 : etat.symptome ? 2 : etat.produit ? 1 : 0;
 
@@ -88,19 +89,15 @@ export function Depannage() {
   };
 
   return (
-    <>
-      <PageHeader
-        title="Dépannage"
-        description="Diagnostiquez une panne en quelques questions et suivez la solution pas à pas, avant de déclarer une demande SAV."
-        actions={
-          etape > 0 ? (
-            <Button variant="ghost" onClick={() => setEtat(VIDE)}>
-              <RotateCcw aria-hidden />
-              Recommencer
-            </Button>
-          ) : null
-        }
-      />
+    <div className="flex flex-col gap-6">
+      {etape > 0 ? (
+        <div className="flex justify-end">
+          <Button variant="ghost" onClick={() => setEtat(VIDE)}>
+            <RotateCcw aria-hidden />
+            Recommencer
+          </Button>
+        </div>
+      ) : null}
 
       {etape === 0 ? (
         <Accueil onProduit={(p) => setEtat({ ...VIDE, produit: p })} onSymptome={choisirSymptome} />
@@ -118,7 +115,7 @@ export function Depannage() {
                 toast("Merci, le diagnostic est enregistré (démonstration)");
                 setEtat(VIDE);
               }}
-              onPersiste={() => setSav(true)}
+              onPersiste={() => (etat.solution?.difficulte === "Technicien" ? setSav(true) : setContact(true))}
               onFiche={() => toast(`Fiche ${etat.solution!.fiche.ref} ouverte (démonstration)`)}
             />
           ) : null}
@@ -132,10 +129,23 @@ export function Depannage() {
         </div>
       )}
 
+      {contact && etat.produit && etat.symptome ? (
+        <ContactTechnique
+          produit={etat.produit.nom}
+          symptome={etat.symptome.titre}
+          reponses={etat.reponses}
+          solution={etat.solution?.titre ?? null}
+          onSav={() => {
+            setContact(false);
+            setSav(true);
+          }}
+          onFermer={() => setContact(false)}
+        />
+      ) : null}
       {sav && etat.produit && etat.symptome ? (
         <DemandeSav produit={etat.produit.nom} symptome={etat.symptome.titre} reponses={etat.reponses} solution={etat.solution?.titre ?? null} onFermer={() => setSav(false)} />
       ) : null}
-    </>
+    </div>
   );
 }
 
@@ -462,7 +472,7 @@ function VueSolution({ solution, onRegle, onPersiste, onFiche }: { solution: Sol
         <div className="min-w-0 flex-1">
           <p className="font-display text-lg font-semibold text-text">{technicien ? "Une intervention est nécessaire" : "Le problème est-il réglé ?"}</p>
           <p className="text-sm text-text-2">
-            {technicien ? "La demande SAV est préparée avec tout votre diagnostic : le technicien arrive avec la bonne pièce." : "Sinon, la demande SAV reprend votre diagnostic : inutile de tout réexpliquer."}
+            {technicien ? "La demande SAV est préparée avec tout votre diagnostic : le technicien arrive avec la bonne pièce." : "Sinon, le service technique Picard prend le relais avec votre diagnostic : téléphone, e-mail ou visio."}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

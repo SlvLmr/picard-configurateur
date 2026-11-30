@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleCheck, ClipboardCheck, Hourglass, Inbox, MessageSquare, Microscope, Plus, Search, Timer, TriangleAlert } from "lucide-react";
+import { ArrowRight, CircleCheck, ClipboardCheck, Headset, Hourglass, Inbox, MessageSquare, Microscope, Plus, Search, Stethoscope, Timer, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -49,6 +49,34 @@ export function VueSav({ demandes, stats, intervenants, role }: { demandes: Dema
   }
   if (roleVue === "bureau_etudes") return <VueBureauEtudes demandes={visibles} />;
   return <VueTraitement demandes={visibles} stats={stats} intervenants={intervenants} role={roleVue} />;
+}
+
+/* ─────────────────────────── Accès à l'assistance technique ─────────────────────────── */
+function EncartAssistance() {
+  return (
+    <Link
+      href="/sav/assistance"
+      className="group mb-8 flex flex-col gap-4 rounded-lg border border-line bg-surface p-6 shadow-card transition-colors hover:border-line-strong md:flex-row md:items-center"
+    >
+      <span aria-hidden className="inline-grid size-12 shrink-0 place-items-center rounded-lg bg-nav text-cta">
+        <Stethoscope className="size-6" strokeWidth={1.75} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-display text-lg font-semibold text-text">Assistance technique</span>
+        <span className="mt-0.5 block text-sm text-text-2">Diagnostic guidé en quelques questions. Si la panne persiste, le service technique Picard vous répond par téléphone, e-mail ou visio.</span>
+      </span>
+      <span className="flex shrink-0 items-center gap-3">
+        <span className="hidden items-center gap-1 text-xs text-text-3 lg:inline-flex">
+          <Headset aria-hidden className="size-4" />
+          Techniciens disponibles de 8 h à 18 h
+        </span>
+        <span className="inline-flex h-10 items-center gap-2 rounded-md bg-cta px-4 text-sm font-semibold text-cta-text shadow-cta transition-transform group-hover:-translate-y-px">
+          Lancer un diagnostic
+          <ArrowRight aria-hidden className="size-4" />
+        </span>
+      </span>
+    </Link>
+  );
 }
 
 /* ─────────────────────────── Ligne de demande ─────────────────────────── */
@@ -117,6 +145,8 @@ function VueDemandeur({ demandes, commercial, apercu }: { demandes: DemandeSav[]
           </ButtonLink>
         }
       />
+
+      <EncartAssistance />
 
       {aRepondre.length ? (
         <div className="mb-8 flex items-start gap-3 rounded-lg border border-line bg-warning-soft px-6 py-4">
@@ -248,6 +278,7 @@ function VueTraitement({ demandes, stats, intervenants, role }: { demandes: Dema
           ) : null
         }
       />
+      <EncartAssistance />
       {stats ? (
         <KpiBand
           items={[
